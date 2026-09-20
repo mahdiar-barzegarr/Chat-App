@@ -1,6 +1,8 @@
 package com.example.chatapp.data.service
 
+
 import com.example.chatapp.data.local.TokenManager
+import com.example.chatapp.data.remote.api.ApiService
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -11,9 +13,9 @@ import okhttp3.Route
 import javax.inject.Inject
 import javax.inject.Provider
 
-
 class TokenAuthenticator @Inject constructor(
     private val tokenManager: TokenManager,
+    private val apiServiceProvider: Provider<ApiService>
 ) : Authenticator {
 
     companion object {
