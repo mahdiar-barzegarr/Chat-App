@@ -3,6 +3,7 @@ package com.example.chatapp.data.service
 
 import com.example.chatapp.data.local.TokenManager
 import com.example.chatapp.data.remote.api.ApiService
+import com.example.chatapp.data.remote.request.RefreshRequest
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
