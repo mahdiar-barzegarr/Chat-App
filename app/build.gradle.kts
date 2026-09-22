@@ -1,22 +1,22 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp")
-    id("com.google.dagger.hilt.android")
+    id("com.google.devtools.ksp") version "2.3.10"
+    id("com.google.dagger.hilt.android") version "2.60.1"
 }
 
 android {
     namespace = "com.example.chatapp"
     compileSdk {
-        version = release(36) {
+        version = release(37) {
             minorApiLevel = 1
         }
     }
 
     defaultConfig {
         applicationId = "com.example.chatapp"
-        minSdk = 24
-        targetSdk = 36
+        minSdk = 25
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 

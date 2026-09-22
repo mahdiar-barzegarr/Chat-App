@@ -13,23 +13,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AlternateEmail
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Mail
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -43,18 +35,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Devices.PIXEL_5
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-
-private val BrandPurple = Color(0xFF5B4FE9)
-private val TextDark = Color(0xFF1A1A2E)
-private val TextGray = Color(0xFF8A8FA3)
-private val FieldBorder = Color(0xFFE2E4EC)
-private val ScreenBg = Color(0xFFF7F8FC)
-private val BackBg = Color(0xFFECEBFB)
+import androidx.navigation.compose.rememberNavController
 
 @Composable
 fun RegisterScreen(
@@ -63,15 +52,17 @@ fun RegisterScreen(
     onRegisterSuccess: () -> Unit,
     viewModel: RegisterViewModel = hiltViewModel(),
     navController: NavController,
-    ) {
+) {
     val fullName by viewModel.fullName.collectAsStateWithLifecycle()
-    val phoneNumber by viewModel.phoneNumber.collectAsStateWithLifecycle()
+    val username by viewModel.username.collectAsStateWithLifecycle()
+    val email by viewModel.email.collectAsStateWithLifecycle()
     val password by viewModel.password.collectAsStateWithLifecycle()
     val confirmPassword by viewModel.confirmPassword.collectAsStateWithLifecycle()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val errorMessage by viewModel.errorMessage.collectAsStateWithLifecycle()
     val isRegisterSuccess by viewModel.isRegisterSuccess.collectAsStateWithLifecycle()
 
+    val passwordMismatch = confirmPassword.isNotEmpty() && password != confirmPassword
 
     LaunchedEffect(isRegisterSuccess) {
         if (isRegisterSuccess) {
@@ -88,172 +79,115 @@ fun RegisterScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp)
     ) {
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(Modifier.height(40.dp))
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(44.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(BackBg)
-                    .clickable { onBackClick() },
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Brand),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Filled.ArrowBack,
-                    contentDescription = "بازگشت",
-                    tint = BrandPurple,
-                    modifier = Modifier.size(20.dp)
-                )
+                Text("M", color = TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
-
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(BrandPurple),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Layers,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
+            Spacer(Modifier.width(12.dp))
+            Text("Mohandesi", color = TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(Modifier.height(28.dp))
 
-        Text(
-            text = "GET STARTED",
-            color = BrandPurple,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.5.sp
-        )
+        Text("Create your account", color = TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(6.dp))
+        Text("Join Mohandesi to start chatting.", color = TextLabel, fontSize = 14.sp)
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(Modifier.height(24.dp))
 
-        Text(
-            text = "Create your account",
-            color = TextDark,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        Text(
-            text = "Set up your profile in a few simple steps.",
-            color = TextGray,
-            fontSize = 13.sp
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        FieldLabel("Full name")
-        Spacer(modifier = Modifier.height(8.dp))
-        OutlinedTextField(
+        LabeledField(
+            label = "Name",
             value = fullName,
             onValueChange = viewModel::onFullNameChanged,
-            placeholder = { Text("Your name", color = TextGray) },
-            leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = TextGray) },
-            singleLine = true,
-            shape = RoundedCornerShape(14.dp),
-            colors = fieldColors(),
-            modifier = Modifier.fillMaxWidth()
+            placeholder = "Your name"
+        )
+        Spacer(Modifier.height(18.dp))
+
+        LabeledField(
+            label = "Username",
+            value = username,
+            onValueChange = viewModel::onUsernameChanged,
+            placeholder = "username",
+            keyboardType = KeyboardType.Ascii,
+            hint = "People find you with this. Use letters, numbers and dots."
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(Modifier.height(18.dp))
 
-        FieldLabel("Phone number")
-        Spacer(modifier = Modifier.height(8.dp))
-        OutlinedTextField(
-            value = phoneNumber,
-            onValueChange = viewModel::onPhoneNumberChanged,
-            placeholder = { Text("09131111111", color = TextGray) },
-            leadingIcon = {
-                Icon(
-                    Icons.Filled.AlternateEmail,
-                    contentDescription = null,
-                    tint = TextGray
-                )
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(14.dp),
-            colors = fieldColors(),
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Phone
-            )
+        LabeledField(
+            label = "Email",
+            value = email,
+            onValueChange = viewModel::onEmailChanged,
+            placeholder = "you@example.com",
+            keyboardType = KeyboardType.Email
         )
+        Spacer(Modifier.height(18.dp))
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-
-        FieldLabel("Password")
-        Spacer(modifier = Modifier.height(8.dp))
-        OutlinedTextField(
+        LabeledField(
+            label = "Password",
             value = password,
             onValueChange = viewModel::onPasswordChanged,
-            placeholder = { Text("Create a password", color = TextGray) },
-            leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = TextGray) },
-            singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            shape = RoundedCornerShape(14.dp),
-            colors = fieldColors(),
-            modifier = Modifier.fillMaxWidth()
+            placeholder = "At least 8 characters",
+            keyboardType = KeyboardType.Password,
+            isPassword = true
         )
+        Spacer(Modifier.height(18.dp))
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        FieldLabel("Confirm password")
-        Spacer(modifier = Modifier.height(8.dp))
-        OutlinedTextField(
+        LabeledField(
+            label = "Confirm password",
             value = confirmPassword,
             onValueChange = viewModel::onConfirmPasswordChanged,
-            placeholder = { Text("Repeat your password", color = TextGray) },
-            leadingIcon = { Icon(Icons.Filled.Shield, contentDescription = null, tint = TextGray) },
-            singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            shape = RoundedCornerShape(14.dp),
-            colors = fieldColors(),
-            modifier = Modifier.fillMaxWidth()
+            placeholder = "Repeat your password",
+            keyboardType = KeyboardType.Password,
+            isPassword = true,
+            error = if (passwordMismatch) "Passwords don't match." else null
         )
 
-        errorMessage?.let { msg ->
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(text = msg, color = Color(0xFFE0483F), fontSize = 12.sp)
+        if (!passwordMismatch) {
+            errorMessage?.let { msg ->
+                Spacer(Modifier.height(10.dp))
+                Text(msg, color = ErrorRed, fontSize = 12.sp)
+            }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(Modifier.height(20.dp))
 
         Button(
             onClick = viewModel::onCreateAccountClick,
             enabled = !isLoading,
-            colors = ButtonDefaults.buttonColors(containerColor = BrandPurple),
-            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Brand,
+                contentColor = TextPrimary,
+                disabledContainerColor = Brand.copy(alpha = 0.6f)
+            ),
+            shape = RoundedCornerShape(12.dp),
             contentPadding = PaddingValues(vertical = 14.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             if (isLoading) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(20.dp),
-                    color = Color.White,
+                    color = TextPrimary,
                     strokeWidth = 2.dp
                 )
             } else {
-                Text(text = "Create account", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("Create account", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(Modifier.height(20.dp))
 
         Row(
             modifier = Modifier
@@ -261,11 +195,11 @@ fun RegisterScreen(
                 .padding(bottom = 32.dp),
             horizontalArrangement = Arrangement.Center
         ) {
-            Text(text = "Already have an account? ", color = TextGray, fontSize = 13.sp)
+            Text("Already have an account? ", color = TextLabel, fontSize = 14.sp)
             Text(
                 text = "Log in",
-                color = BrandPurple,
-                fontSize = 13.sp,
+                color = LinkColor,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.clickable { onLoginClick() }
             )
@@ -274,14 +208,49 @@ fun RegisterScreen(
 }
 
 @Composable
-private fun FieldLabel(text: String) {
-    Text(text = text, color = TextDark, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+private fun LabeledField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    isPassword: Boolean = false,
+    hint: String? = null,
+    error: String? = null
+) {
+    Column {
+        Text(label, color = TextLabel, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            placeholder = { Text(placeholder, color = TextHint, fontSize = 14.sp) },
+            singleLine = true,
+            isError = error != null,
+            visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            shape = RoundedCornerShape(12.dp),
+            colors = fieldColors(),
+            modifier = Modifier.fillMaxWidth()
+        )
+        val below = error ?: hint
+        if (below != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = below,
+                color = if (error != null) ErrorRed else TextHint,
+                fontSize = 12.sp
+            )
+        }
+    }
 }
 
-@Composable
-private fun fieldColors() = OutlinedTextFieldDefaults.colors(
-    unfocusedBorderColor = FieldBorder,
-    focusedBorderColor = BrandPurple,
-    unfocusedContainerColor = Color.White,
-    focusedContainerColor = Color.White
+
+@Preview(
+    showBackground = true,
+    device = PIXEL_5
 )
+@Composable
+fun PreviewRegister(){
+    RegisterScreen({},{},{}, navController = rememberNavController())
+}

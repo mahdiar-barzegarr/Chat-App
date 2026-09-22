@@ -9,7 +9,7 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
-        maven{url = uri("https://maven.myket.ir")}
+
     }
 }
 plugins {
@@ -21,7 +21,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven{url = uri("https://maven.myket.ir")}
+
     }
 }
 

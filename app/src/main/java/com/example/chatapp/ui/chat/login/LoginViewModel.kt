@@ -8,6 +8,7 @@ import com.example.chatapp.repository.ApiRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,6 +20,10 @@ class LoginViewModel @Inject constructor(
 
     private val _phoneNumber = MutableStateFlow("")
     val phoneNumber: StateFlow<String> = _phoneNumber
+
+    private val _email = MutableStateFlow("")
+    val email = _email.asStateFlow()
+    fun onEmailChanged(v: String) { _email.value = v }
 
     private val _password = MutableStateFlow("")
     val password: StateFlow<String> = _password
@@ -84,7 +89,6 @@ class LoginViewModel @Inject constructor(
                         tokenManager.saveSession(
                             accessToken = body.access,
                             refreshToken = body.refresh,
-                            phoneNumber = currentPhone
                         )
                         body.full_name?.let { tokenManager.saveFullName(it) }
                     }

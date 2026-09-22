@@ -1,12 +1,9 @@
 package com.example.chatapp.di
 
 import com.example.chatapp.data.ApiConfig
+import com.example.chatapp.data.remote.api.ApiService
 import com.example.chatapp.data.service.TokenAuthenticator
 import com.example.chatapp.data.service.TokenInterceptor
-import com.example.loginproject.data.remote.ApiConfig
-import com.example.loginproject.data.remote.api.ApiService
-import com.example.loginproject.data.service.TokenAuthenticator
-import com.example.loginproject.data.service.TokenInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -17,7 +14,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
-import kotlin.jvm.java
 
 @Module
 @InstallIn(SingletonComponent::class)

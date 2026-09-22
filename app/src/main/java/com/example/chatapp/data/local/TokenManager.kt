@@ -41,11 +41,10 @@ class TokenManager @Inject constructor(
     fun getAccessTokenBlocking(): String? = runBlocking { accessTokenFlow.first() }
     fun getRefreshTokenBlocking(): String? = runBlocking { refreshTokenFlow.first() }
 
-    suspend fun saveSession(accessToken: String, refreshToken: String, phoneNumber: String) {
+    suspend fun saveSession(accessToken: String, refreshToken: String) {
         context.dataStore.edit { prefs ->
             prefs[Keys.ACCESS_TOKEN] = accessToken
             prefs[Keys.REFRESH_TOKEN] = refreshToken
-            prefs[Keys.PHONE_NUMBER] = phoneNumber
         }
     }
 

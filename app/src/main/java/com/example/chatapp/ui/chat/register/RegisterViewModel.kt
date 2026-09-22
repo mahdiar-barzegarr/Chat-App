@@ -1,19 +1,18 @@
 package com.example.chatapp.ui.chat.register
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.loginproject.data.local.TokenManager
-import com.example.loginproject.data.remote.api.ApiService
-import com.example.loginproject.data.remote.request.RegisterRequest
-import com.example.loginproject.di.RepositoryModule
-import com.example.loginproject.repository.ApiRepository
+import com.example.chatapp.data.local.TokenManager
+import com.example.chatapp.data.remote.request.RegisterRequest
+import com.example.chatapp.repository.ApiRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
 
 
 @HiltViewModel
@@ -22,12 +21,17 @@ class RegisterViewModel @Inject constructor(
     private val tokenManager: TokenManager
 ) : ViewModel()
 {
-
     private val _fullName = MutableStateFlow("")
     val fullName: StateFlow<String> = _fullName
 
-    private val _phoneNumber = MutableStateFlow("")
-    val phoneNumber = _phoneNumber
+
+    private val _username = MutableStateFlow("")
+    val username = _username.asStateFlow()
+    fun onUsernameChanged(v: String) { _username.value = v }
+
+    private val _email = MutableStateFlow("")
+    val email = _email.asStateFlow()
+    fun onEmailChanged(v: String) { _email.value = v }
 
     private val _password = MutableStateFlow("")
     val password: StateFlow<String> = _password
@@ -49,9 +53,6 @@ class RegisterViewModel @Inject constructor(
         _errorMessage.value = null
     }
 
-    fun onPhoneNumberChanged(value:String){
-        _phoneNumber.value=value
-    }
 
     fun onPasswordChanged(value: String) {
         _password.value = value
@@ -89,8 +90,6 @@ class RegisterViewModel @Inject constructor(
 
                         fullName = _fullName.value,
 
-                        phoneNumber = _phoneNumber.value,
-
                         password = _password.value
 
                     )
@@ -103,8 +102,7 @@ class RegisterViewModel @Inject constructor(
                     if (body?.access != null && body.refresh != null) {
                         tokenManager.saveSession(
                             accessToken = body.access,
-                            refreshToken = body.refresh,
-                            phoneNumber = body.data?.phone_number ?: _phoneNumber.value.trim()
+                            refreshToken = body.refresh
                         )
                         body.data?.full_name?.let { tokenManager.saveFullName(it) }
                     }
@@ -133,10 +131,10 @@ class RegisterViewModel @Inject constructor(
     private fun validate(): String? {
         return when {
             _fullName.value.isBlank() -> "لطفاً نام کامل رو وارد کن"
-            _phoneNumber.value.isBlank() -> "لطفاً تلفن رو وارد کن"
             _password.value.length < 6 -> "رمز عبور باید حداقل ۶ کاراکتر باشه"
             _password.value != _confirmPassword.value -> "رمز عبور و تکرار اون یکی نیستن"
             else -> null
         }
     }
 }
+
