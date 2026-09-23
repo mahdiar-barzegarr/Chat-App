@@ -7,12 +7,19 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.chatapp.ui.chat.chatList.ChatListScreen
 import com.example.chatapp.ui.chat.login.LoginScreen
 import com.example.chatapp.ui.chat.register.RegisterScreen
 
 object Routes {
     const val LOGIN = "login"
     const val REGISTER = "register"
+    const val CHATS = "chats"
+    const val GROUPS = "groups"
+    const val PROFILE = "profile"
+    const val SETTINGS = "settings"
+
+    const val NEW_CHAT = "new_chat"
 }
 
 
@@ -23,7 +30,7 @@ fun NavigationGraph(
 
     NavHost(
         navController = navController as NavHostController,
-        startDestination = Routes.REGISTER
+        startDestination = Routes.LOGIN
     ) {
 
         composable(Routes.REGISTER) {
@@ -42,6 +49,8 @@ fun NavigationGraph(
         composable(Routes.LOGIN) {
             LoginScreen(navController = navController)
         }
+
+        composable(Routes.CHATS) { ChatListScreen(navController = navController) }
 
 
     }

@@ -74,5 +74,8 @@ dependencies {
     // DataStore
     implementation(libs.androidx.datastore.preferences)
 
+    implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.coil.compose)
+
 
 }

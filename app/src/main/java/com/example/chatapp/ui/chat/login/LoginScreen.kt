@@ -3,7 +3,6 @@ package com.example.chatapp.ui.chat.login
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,43 +15,31 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.chatapp.navigation.Routes
-import com.example.chatapp.ui.chat.register.Brand
-import com.example.chatapp.ui.chat.register.ErrorRed
-import com.example.chatapp.ui.chat.register.LabeledField
-import com.example.chatapp.ui.chat.register.LinkColor
-import com.example.chatapp.ui.chat.register.MohandesiHeader
-import com.example.chatapp.ui.chat.register.ScreenBg
-import com.example.chatapp.ui.chat.register.TextLabel
-import com.example.chatapp.ui.chat.register.TextPrimary
+import com.example.chatapp.ui.components.Brand
+import com.example.chatapp.ui.components.ErrorRed
+import com.example.chatapp.ui.components.LabeledField
+import com.example.chatapp.ui.components.LinkColor
+import com.example.chatapp.ui.components.MohandesiHeader
+import com.example.chatapp.ui.components.ScreenBg
+import com.example.chatapp.ui.components.TextLabel
+import com.example.chatapp.ui.components.TextPrimary
 
 @Composable
 fun LoginScreen(
@@ -66,11 +53,10 @@ fun LoginScreen(
     val isLoginSuccess by viewModel.isLoginSuccess.collectAsStateWithLifecycle()
 
     LaunchedEffect(isLoginSuccess) {
-        if (isLoginSuccess) {
-            navController.navigate("home") {
+//        if (isLoginSuccess)
+            navController.navigate("chats") {
                 popUpTo(Routes.LOGIN) { inclusive = true }
             }
-        }
     }
 
     Column(

@@ -1,4 +1,4 @@
-package com.example.chatapp.ui.chat.register
+package com.example.chatapp.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,11 +40,7 @@ val ErrorRed = Color(0xFFF0625F)
 
 @Composable
 fun MohandesiHeader() {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
                 .size(40.dp)
