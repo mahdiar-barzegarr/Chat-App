@@ -9,7 +9,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.chatapp.ui.chat.chatList.ChatListScreen
 import com.example.chatapp.ui.chat.login.LoginScreen
+import com.example.chatapp.ui.chat.newChat.NewChatScreen
+import com.example.chatapp.ui.chat.profile.ProfileScreen
 import com.example.chatapp.ui.chat.register.RegisterScreen
+import com.example.chatapp.ui.chat.settings.SettingsScreen
 
 object Routes {
     const val LOGIN = "login"
@@ -51,6 +54,12 @@ fun NavigationGraph(
         }
 
         composable(Routes.CHATS) { ChatListScreen(navController = navController) }
+
+        composable(Routes.NEW_CHAT) { NewChatScreen(navController = navController) }
+
+        composable(Routes.PROFILE) { ProfileScreen(navController = navController) }
+
+        composable(Routes.SETTINGS) { SettingsScreen(navController = navController) }
 
 
     }

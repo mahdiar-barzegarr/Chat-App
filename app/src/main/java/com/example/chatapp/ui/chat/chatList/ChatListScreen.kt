@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -38,7 +39,8 @@ import kotlinx.coroutines.delay
 fun ChatListScreen(
     navController: NavController,
     viewModel: ChatListViewModel = hiltViewModel(),
-) {
+)
+{
     val chats by viewModel.chats.collectAsStateWithLifecycle()
     val query by viewModel.searchQuery.collectAsStateWithLifecycle()
     val tab by viewModel.selectedTab.collectAsStateWithLifecycle()
@@ -122,6 +124,7 @@ fun ChatListScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TabChip("All", tab == ChatTab.ALL) { viewModel.onTabSelected(ChatTab.ALL) }
                 TabChip("Direct messages", tab == ChatTab.DIRECT) { viewModel.onTabSelected(ChatTab.DIRECT) }
+                TabChip("Groups", tab == ChatTab.GROUPS) { viewModel.onTabSelected(ChatTab.GROUPS) }
             }
 
             Spacer(Modifier.height(12.dp))
@@ -140,7 +143,7 @@ private fun TabChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) FieldBg else Color.Transparent)
+            .background(if (selected) Surface2Bg else Color.Transparent)
             .clickable { onClick() }
             .padding(horizontal = 14.dp, vertical = 8.dp)
     ) {
@@ -160,12 +163,12 @@ private fun ChatRow(chat: ChatPreview, onClick: () -> Unit) {
         Box {
             Box(
                 modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
+                    .size(44.dp) // طبق .item avatar 44px
+                    .clip(if (chat.isGroup) RoundedCornerShape(percent = 30) else CircleShape)
                     .background(Color(chat.avatarColor)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(chat.avatarInitials, color = TextPrimary, fontWeight = FontWeight.Bold)
+                Text(chat.avatarInitials, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             }
             if (chat.isOnline) {
                 Box(
@@ -173,7 +176,8 @@ private fun ChatRow(chat: ChatPreview, onClick: () -> Unit) {
                         .size(12.dp)
                         .align(Alignment.BottomEnd)
                         .clip(CircleShape)
-                        .background(Color(0xFF3FCF6B))
+                        .background(OkGreen)
+                        .border(2.dp, PanelBg, CircleShape) // طبق .dot border=panel
                 )
             }
         }
@@ -181,28 +185,38 @@ private fun ChatRow(chat: ChatPreview, onClick: () -> Unit) {
         Spacer(Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            Text(chat.name, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                chat.name,
+                color = TextPrimary,
+                fontSize = 14.5.sp,
+                fontWeight = if (chat.unreadCount > 0) FontWeight.Bold else FontWeight.Medium
+            )
             Spacer(Modifier.height(2.dp))
             Text(
                 text = chat.lastMessage,
-                color = if (chat.isTyping) BrandLight else TextLabel,
+                color = if (chat.isTyping) LinkColor else TextLabel,
                 fontSize = 13.sp,
                 maxLines = 1
             )
         }
 
         Column(horizontalAlignment = Alignment.End) {
-            Text(chat.time, color = TextHint, fontSize = 12.sp)
+            Text(
+                chat.time,
+                color = if (chat.unreadCount > 0) LinkColor else TextHint,
+                fontSize = 12.sp
+            )
             Spacer(Modifier.height(6.dp))
             if (chat.unreadCount > 0) {
                 Box(
                     modifier = Modifier
-                        .size(20.dp)
-                        .clip(CircleShape)
-                        .background(Brand),
+                        .defaultMinSize(minWidth = 20.dp, minHeight = 20.dp)
+                        .clip(RoundedCornerShape(50)) // pill، نه دایره‌ی ثابت
+                        .background(BadgeBg)
+                        .padding(horizontal = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(chat.unreadCount.toString(), color = TextPrimary, fontSize = 11.sp)
+                    Text(chat.unreadCount.toString(), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
