@@ -53,7 +53,7 @@ fun LoginScreen(
     val isLoginSuccess by viewModel.isLoginSuccess.collectAsStateWithLifecycle()
 
     LaunchedEffect(isLoginSuccess) {
-//        if (isLoginSuccess)
+        if (isLoginSuccess)
             navController.navigate("chats") {
                 popUpTo(Routes.LOGIN) { inclusive = true }
             }

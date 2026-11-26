@@ -59,7 +59,7 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
-    // WebSocket (داخل OkHttp هست)
+    // WebSocket
     implementation(libs.okhttp)
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
