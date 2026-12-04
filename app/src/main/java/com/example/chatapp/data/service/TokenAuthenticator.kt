@@ -17,7 +17,8 @@ import javax.inject.Provider
 class TokenAuthenticator @Inject constructor(
     private val tokenManager: TokenManager,
     private val apiServiceProvider: Provider<ApiService>
-) : Authenticator {
+) : Authenticator
+{
 
     companion object {
         private val refreshMutex = Mutex()
@@ -43,7 +44,7 @@ class TokenAuthenticator @Inject constructor(
 
                 try {
                     val refreshResponse = apiServiceProvider.get()
-                        .refreshToken(RefreshRequest(refreshToken))
+                        .refresh(RefreshRequest(refreshToken))
 
                     if (refreshResponse.isSuccessful) {
                         val newAccess = refreshResponse.body()?.access ?: return@withLock null

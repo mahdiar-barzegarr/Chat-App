@@ -1,5 +1,7 @@
 package com.example.chatapp.ui.chat.profile
 
+import com.example.chatapp.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -48,7 +50,7 @@ fun ProfileScreen(
                 .padding(horizontal = 20.dp)
         ) {
             Spacer(Modifier.height(20.dp))
-            Text("Profile", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.profile), color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(16.dp))
             HorizontalDivider(color = FieldBorder)
 
@@ -108,7 +110,7 @@ fun ProfileScreen(
             ) {
                 Icon(Icons.Filled.Edit, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Edit profile", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.edit_profile), color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
 
             Spacer(Modifier.height(24.dp))
@@ -121,16 +123,16 @@ fun ProfileScreen(
                     .border(1.dp, FieldBorder, RoundedCornerShape(12.dp))
             ) {
                 Text(
-                    "Account information",
+                    stringResource(R.string.account_information),
                     color = TextHint,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 6.dp)
                 )
-                InfoRow(icon = Icons.Filled.Mail, label = "Email", value = data.email)
+                InfoRow(icon = Icons.Filled.Mail, label = stringResource(R.string.email), value = data.email)
                 HorizontalDivider(color = FieldBorder, modifier = Modifier.padding(horizontal = 16.dp))
-                InfoRow(icon = Icons.Filled.AlternateEmail, label = "Username", value = "@${data.username}")
+                InfoRow(icon = Icons.Filled.AlternateEmail, label = stringResource(R.string.username), value = "@${data.username}")
                 HorizontalDivider(color = FieldBorder, modifier = Modifier.padding(horizontal = 16.dp))
-                InfoRow(icon = Icons.Filled.Info, label = "Bio", value = data.bio, isLast = true)
+                InfoRow(icon = Icons.Filled.Info, label = stringResource(R.string.bio), value = data.bio, isLast = true)
             }
         }
     }

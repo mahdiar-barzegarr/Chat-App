@@ -1,5 +1,6 @@
 package com.example.chatapp.ui.chat.register
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModel
@@ -90,6 +91,10 @@ class RegisterViewModel @Inject constructor(
 
                         fullName = _fullName.value,
 
+                        username = _username.value,
+
+                        email= _email.value,
+
                         password = _password.value
 
                     )
@@ -99,16 +104,15 @@ class RegisterViewModel @Inject constructor(
 
                 if (response.isSuccessful) {
                     val body = response.body()
-                    if (body?.access != null && body.refresh != null) {
-                        tokenManager.saveSession(
-                            accessToken = body.access,
-                            refreshToken = body.refresh
-                        )
-                        body.data?.full_name?.let { tokenManager.saveFullName(it) }
+                    val refresh = body?.refresh_token
+                    Log.d("RegisterVM", "has refresh=${refresh != null}")
+
+                    if (!refresh.isNullOrEmpty()) {
+                        tokenManager.saveSession(body?.access_token.orEmpty(), refresh)
+                        _isRegisterSuccess.value = true
+                    } else {
+                        _errorMessage.value = "رفرش توکن دریافت نشد"
                     }
-                    _isRegisterSuccess.value = true
-                } else {
-                    _errorMessage.value = "ثبت‌نام انجام نشد"
                 }
 
 

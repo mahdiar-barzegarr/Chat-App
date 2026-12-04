@@ -1,18 +1,23 @@
 package com.example.chatapp.navigation
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
 import androidx.navigation.NavHost
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.chatapp.ui.chat.chatList.ChatListScreen
 import com.example.chatapp.ui.chat.login.LoginScreen
 import com.example.chatapp.ui.chat.newChat.NewChatScreen
 import com.example.chatapp.ui.chat.profile.ProfileScreen
 import com.example.chatapp.ui.chat.register.RegisterScreen
 import com.example.chatapp.ui.chat.settings.SettingsScreen
+import com.example.chatapp.ui.chat.verify.VerifyScreen
+import com.example.chatapp.ui.splash.SplashScreen
 
 object Routes {
     const val LOGIN = "login"
@@ -22,7 +27,11 @@ object Routes {
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
 
+    const val SPLASH = "splash"
     const val NEW_CHAT = "new_chat"
+
+    const val VERIFY = "verify/{email}"
+    fun verify(email: String) = "verify/${Uri.encode(email)}"
 }
 
 
@@ -33,14 +42,20 @@ fun NavigationGraph(
 
     NavHost(
         navController = navController as NavHostController,
-        startDestination = Routes.LOGIN
+        startDestination = Routes.SPLASH
     ) {
+
+        composable(Routes.SPLASH) { SplashScreen(navController) }
 
         composable(Routes.REGISTER) {
             RegisterScreen(
-                onLoginClick = { navController.navigate(Routes.LOGIN) },
-                onRegisterSuccess = {
+                onLoginClick = {
                     navController.navigate(Routes.LOGIN) {
+                        popUpTo(Routes.LOGIN) { inclusive = true }
+                    }
+                },
+                onRegisterSuccess = {
+                    navController.navigate(Routes.VERIFY) {
                         popUpTo(0) { inclusive = true }
                     }
                 },
@@ -60,6 +75,11 @@ fun NavigationGraph(
         composable(Routes.PROFILE) { ProfileScreen(navController = navController) }
 
         composable(Routes.SETTINGS) { SettingsScreen(navController = navController) }
+
+        composable(
+            Routes.VERIFY,
+            arguments = listOf(navArgument("email") { type = NavType.StringType })
+        ) { VerifyScreen(navController = navController) }
 
 
     }

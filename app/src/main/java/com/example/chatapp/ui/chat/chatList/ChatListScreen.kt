@@ -1,5 +1,7 @@
 package com.example.chatapp.ui.chat.chatList
 
+import com.example.chatapp.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -80,7 +82,7 @@ fun ChatListScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Filled.Search,
-                        contentDescription = "Search",
+                        contentDescription = stringResource(R.string.search),
                         tint = TextLabel,
                         modifier = Modifier.clickable {
                             isSearchExpanded = !isSearchExpanded
@@ -90,7 +92,7 @@ fun ChatListScreen(
                     Spacer(Modifier.width(16.dp))
                     Icon(
                         imageVector = Icons.Filled.Add,
-                        contentDescription = "New chat",
+                        contentDescription = stringResource(R.string.new_chat),
                         tint = TextLabel,
                         modifier = Modifier.clickable { navController.navigate(Routes.NEW_CHAT) }
                     )
@@ -107,7 +109,7 @@ fun ChatListScreen(
                     OutlinedTextField(
                         value = query,
                         onValueChange = viewModel::onSearchChanged,
-                        placeholder = { Text("Search chats", color = TextHint) },
+                        placeholder = { Text(stringResource(R.string.search_chats), color = TextHint) },
                         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = TextHint) },
                         singleLine = true,
                         shape = RoundedCornerShape(14.dp),
@@ -122,9 +124,9 @@ fun ChatListScreen(
             Spacer(Modifier.height(16.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TabChip("All", tab == ChatTab.ALL) { viewModel.onTabSelected(ChatTab.ALL) }
-                TabChip("Direct messages", tab == ChatTab.DIRECT) { viewModel.onTabSelected(ChatTab.DIRECT) }
-                TabChip("Groups", tab == ChatTab.GROUPS) { viewModel.onTabSelected(ChatTab.GROUPS) }
+                TabChip(stringResource(R.string.tab_all), tab == ChatTab.ALL) { viewModel.onTabSelected(ChatTab.ALL) }
+                TabChip(stringResource(R.string.tab_direct), tab == ChatTab.DIRECT) { viewModel.onTabSelected(ChatTab.DIRECT) }
+                TabChip(stringResource(R.string.tab_groups), tab == ChatTab.GROUPS) { viewModel.onTabSelected(ChatTab.GROUPS) }
             }
 
             Spacer(Modifier.height(12.dp))

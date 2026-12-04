@@ -1,5 +1,7 @@
 package com.example.chatapp.ui.chat.login
 
+import com.example.chatapp.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -71,32 +73,32 @@ fun LoginScreen(
         MohandesiHeader()
         Spacer(Modifier.height(28.dp))
 
-        Text("Welcome back", color = TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.welcome_back), color = TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
-        Text("Log in to continue to Mohandesi.", color = TextLabel, fontSize = 14.sp)
+        Text(stringResource(R.string.login_subtitle), color = TextLabel, fontSize = 14.sp)
 
         Spacer(Modifier.height(24.dp))
 
         LabeledField(
-            label = "Email",
+            label = stringResource(R.string.email),
             value = email,
             onValueChange = viewModel::onEmailChanged,
-            placeholder = "you@example.com",
+            placeholder = stringResource(R.string.email_placeholder),
             keyboardType = KeyboardType.Email
         )
 
         Spacer(Modifier.height(18.dp))
 
         LabeledField(
-            label = "Password",
+            label = stringResource(R.string.password),
             value = password,
             onValueChange = viewModel::onPasswordChanged,
-            placeholder = "Your password",
+            placeholder = stringResource(R.string.password_placeholder),
             keyboardType = KeyboardType.Password,
             isPassword = true,
             trailingLabel = {
                 Text(
-                    text = "Forgot password?",
+                    text = stringResource(R.string.forgot_password),
                     color = LinkColor,
                     fontSize = 13.sp,
                     modifier = Modifier.clickable { viewModel.onForgotPasswordClick() }
@@ -130,7 +132,7 @@ fun LoginScreen(
                     strokeWidth = 2.dp
                 )
             } else {
-                Text("Log in", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.login), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 
@@ -140,9 +142,9 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
-            Text("New to Mohandesi? ", color = TextLabel, fontSize = 14.sp)
+            Text(stringResource(R.string.new_to_app) + " ", color = TextLabel, fontSize = 14.sp)
             Text(
-                text = "Create account",
+                text = stringResource(R.string.create_account),
                 color = LinkColor,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,

@@ -1,5 +1,7 @@
 package com.example.chatapp.ui.chat.login
 
+import android.util.Log
+import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.chatapp.data.local.TokenManager
@@ -11,40 +13,29 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
 @HiltViewModel
 class LoginViewModel @Inject constructor(
     private val repository: ApiRepository,
     private val tokenManager: TokenManager
 ) : ViewModel() {
 
-    private val _phoneNumber = MutableStateFlow("")
-    val phoneNumber: StateFlow<String> = _phoneNumber
-
     private val _email = MutableStateFlow("")
-    val email = _email.asStateFlow()
-    fun onEmailChanged(v: String) { _email.value = v }
+    val email: StateFlow<String> = _email.asStateFlow()
 
     private val _password = MutableStateFlow("")
-    val password: StateFlow<String> = _password
-
-    private val _isPasswordVisible = MutableStateFlow(false)
-    val isPasswordVisible: StateFlow<Boolean> = _isPasswordVisible
-
-    private val _rememberMe = MutableStateFlow(false)
-    val rememberMe: StateFlow<Boolean> = _rememberMe
+    val password: StateFlow<String> = _password.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage
+    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
     private val _isLoginSuccess = MutableStateFlow(false)
-    val isLoginSuccess: StateFlow<Boolean> = _isLoginSuccess
+    val isLoginSuccess: StateFlow<Boolean> = _isLoginSuccess.asStateFlow()
 
-    fun onPhoneNumberChanged(value: String) {
-        _phoneNumber.value = value
+    fun onEmailChanged(value: String) {
+        _email.value = value
         _errorMessage.value = null
     }
 
@@ -53,53 +44,51 @@ class LoginViewModel @Inject constructor(
         _errorMessage.value = null
     }
 
-    fun onTogglePasswordVisibility() {
-        _isPasswordVisible.value = !_isPasswordVisible.value
-    }
-
-    fun onRememberMeChanged(value: Boolean) {
-        _rememberMe.value = value
-    }
-
     fun onLoginClick() {
-        val currentPhone = _phoneNumber.value.trim()
+        if (_isLoading.value) return
+
+        val currentEmail = _email.value.trim()
         val currentPassword = _password.value
 
-        if (currentPhone.isEmpty() || currentPassword.isEmpty()) {
-            _errorMessage.value = "لطفاً شماره موبایل و رمز عبور رو وارد کن"
-            return
+        when {
+            currentEmail.isBlank() || currentPassword.isBlank() -> {
+                _errorMessage.value = "ایمیل و رمز عبور رو وارد کن"
+                return
+            }
+            !Patterns.EMAIL_ADDRESS.matcher(currentEmail).matches() -> {
+                _errorMessage.value = "فرمت ایمیل درست نیست"
+                return
+            }
         }
 
         viewModelScope.launch {
+            _isLoading.value = true
+            _errorMessage.value = null
             try {
-                _isLoading.value = true
-                _errorMessage.value = null
-
-                val response = repository.login(
-                    LoginRequest(
-                        currentPhone,
-                        currentPassword
-                    )
-                )
+                val response = repository.login(LoginRequest(currentEmail, currentPassword))
 
                 if (response.isSuccessful) {
                     val body = response.body()
-                    if (body?.access != null && body.refresh != null) {
+                    val access = body?.accessToken
+                    val refresh = body?.refreshToken
+                    if (access != null && refresh != null) {
                         tokenManager.saveSession(
-                            accessToken = body.access,
-                            refreshToken = body.refresh,
+                            accessToken = access,
+                            refreshToken = refresh,
                         )
-                        body.full_name?.let { tokenManager.saveFullName(it) }
+                        _isLoginSuccess.value = true
+                    } else {
+                        _errorMessage.value = "پاسخ سرور نامعتبره"
                     }
-                    _isLoginSuccess.value = true
                 } else {
                     _errorMessage.value = when (response.code()) {
-                        400, 401 -> "شماره موبایل یا رمز عبور اشتباهه"
+                        400, 401 -> "ایمیل یا رمز عبور اشتباهه"
                         else -> "خطا در ورود (کد ${response.code()})"
                     }
                 }
             } catch (e: Exception) {
-                _errorMessage.value = "اتصال برقرار نشد. اینترنت یا آدرس سرور رو چک کن"
+                Log.e("LoginVM", "login failed", e)
+                _errorMessage.value = "اتصال برقرار نشد: ${e.javaClass.simpleName}"
             } finally {
                 _isLoading.value = false
             }
@@ -107,11 +96,6 @@ class LoginViewModel @Inject constructor(
     }
 
     fun onForgotPasswordClick() {
-        // TODO
-    }
-
-    fun onNeedHelpClick() {
-        // TODO
+        // TODO: navigate to forgot-password flow
     }
 }
-

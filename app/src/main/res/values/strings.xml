@@ -1,3 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ChatApp</string>
+
+    <!-- App -->
+    <string name="app_name">Mohandesi</string>
+
+    <!-- Chat List -->
+    <string name="search">Search</string>
+    <string name="new_chat">New chat</string>
+    <string name="search_chats">Search chats</string>
+    <string name="tab_all">All</string>
+    <string name="tab_direct">Direct messages</string>
+    <string name="tab_groups">Groups</string>
+
+    <!-- Login -->
+    <string name="welcome_back">Welcome back</string>
+    <string name="login_subtitle">Log in to continue to Mohandesi.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="email_placeholder">you@example.com</string>
+    <string name="password_placeholder">Your password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="login">Log in</string>
+    <string name="new_to_app">New to Mohandesi?</string>
+    <string name="create_account">Create account</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Join Mohandesi to start chatting.</string>
+    <string name="name">Name</string>
+    <string name="name_placeholder">Your name</string>
+    <string name="username">Username</string>
+    <string name="username_placeholder">username</string>
+    <string name="username_hint">People find you with this. Use letters, numbers and dots.</string>
+    <string name="password_hint">At least 8 characters</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="confirm_password_placeholder">Repeat your password</string>
+    <string name="password_mismatch">Passwords don\'t match.</string>
+    <string name="already_have_account">Already have an account?</string>
+
+    <!-- Email Verification -->
+    <string name="verify_email_title">Verify your email</string>
+    <string name="verify_code_instruction">Enter the %1$d-digit code we sent to</string>
+    <string name="verify">Verify</string>
+    <string name="didnt_get_code">Didn\'t get the code?</string>
+    <string name="resend">Resend</string>
+    <string name="resend_in">Resend in 0:%1$02d</string>
+
+    <!-- New Chat -->
+    <string name="create_group">Create group</string>
+    <string name="create_group_subtitle">Chat with several people at once</string>
+    <string name="close">Close</string>
+    <string name="search_users">Search users by username</string>
+    <string name="find_someone_hint">Enter a username to find someone.</string>
+
+    <!-- Profile -->
+    <string name="profile">Profile</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="account_information">Account information</string>
+    <string name="bio">Bio</string>
+    <string name="username_format">%1$s</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="language" translatable="false">Language</string>
+    <string name="language_description" translatable="false">App display language</string>
+
+    <!-- Settings: Account -->
+    <string name="account">Account</string>
+    <string name="profile_description">Name, photo and bio</string>
+    <string name="email_address">Email</string>
+    <string name="username_label">Username</string>
+
+    <!-- Settings: Appearance -->
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="dark_theme_description">Dark is the only theme for now</string>
+    <string name="dark">Dark</string>
+
+    <!-- Settings: Notifications -->
+    <string name="notifications">Notifications</string>
+    <string name="message_notifications">Message notifications</string>
+    <string name="message_notifications_description">Show alerts for new messages</string>
+    <string name="group_mentions_only">Group mentions only</string>
+    <string name="group_mentions_description">Mute group chats unless you\'re mentioned</string>
+    <string name="sounds">Sounds</string>
+    <string name="sounds_description">Play a sound for new messages</string>
+
+    <!-- Settings: Privacy -->
+    <string name="privacy">Privacy</string>
+    <string name="show_online_status">Show online status</string>
+    <string name="online_status_description">Let others see when you\'re online</string>
+    <string name="read_receipts">Read receipts</string>
+    <string name="read_receipts_description">Let others see when you\'ve read a message</string>
+    <string name="who_can_find_me">Who can find me by username</string>
+    <string name="everyone">Everyone</string>
+
+    <!-- Settings: Security -->
+    <string name="security">Security</string>
+    <string name="change_password">Password</string>
+    <string name="change_password_description">Change your password</string>
+    <string name="active_sessions">Active sessions</string>
+    <string name="active_sessions_description">See where you\'re logged in</string>
+
+    <!-- Settings: Account Actions -->
+    <string name="account_actions">Account actions</string>
+    <string name="logout">Log out</string>
+
 </resources>

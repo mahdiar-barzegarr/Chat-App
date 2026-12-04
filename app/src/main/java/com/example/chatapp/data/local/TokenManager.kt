@@ -2,6 +2,7 @@ package com.example.chatapp.data.local
 
 
 import android.content.Context
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -46,7 +47,9 @@ class TokenManager @Inject constructor(
             prefs[Keys.ACCESS_TOKEN] = accessToken
             prefs[Keys.REFRESH_TOKEN] = refreshToken
         }
+        Log.d("Token", "SAVED refresh length=${refreshToken.length}")
     }
+
 
     fun updateAccessTokenBlocking(newAccessToken: String) = runBlocking {
         context.dataStore.edit { prefs -> prefs[Keys.ACCESS_TOKEN] = newAccessToken }
@@ -61,6 +64,7 @@ class TokenManager @Inject constructor(
     }
 
     suspend fun clearSession() {
+        Log.d("Token", "CLEARED", Throwable())
         context.dataStore.edit { it.clear() }
     }
 

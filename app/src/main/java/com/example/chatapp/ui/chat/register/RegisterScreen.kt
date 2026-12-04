@@ -1,5 +1,7 @@
 package com.example.chatapp.ui.chat.register
 
+import com.example.chatapp.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +35,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.chatapp.navigation.Routes
 import com.example.chatapp.ui.components.Brand
 import com.example.chatapp.ui.components.ErrorRed
 import com.example.chatapp.ui.components.LabeledField
@@ -62,11 +65,10 @@ fun RegisterScreen(
     val passwordMismatch = confirmPassword.isNotEmpty() && password != confirmPassword
 
     LaunchedEffect(isRegisterSuccess) {
-        if (isRegisterSuccess) {
-            navController.navigate("home") {
-                popUpTo("register") { inclusive = true }
+        if (isRegisterSuccess)
+            navController.navigate(Routes.verify(viewModel.email.value)) {
+                popUpTo(Routes.REGISTER) { inclusive = true }
             }
-        }
     }
 
     Column(
@@ -88,57 +90,57 @@ fun RegisterScreen(
 
         Spacer(Modifier.height(28.dp))
 
-        Text("Create your account", color = TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.register_title), color = TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
-        Text("Join Mohandesi to start chatting.", color = TextLabel, fontSize = 14.sp)
+        Text(stringResource(R.string.register_subtitle), color = TextLabel, fontSize = 14.sp)
 
         Spacer(Modifier.height(24.dp))
 
         LabeledField(
-            label = "Name",
+            label = stringResource(R.string.name),
             value = fullName,
             onValueChange = viewModel::onFullNameChanged,
-            placeholder = "Your name"
+            placeholder = stringResource(R.string.name_placeholder)
         )
         Spacer(Modifier.height(18.dp))
 
         LabeledField(
-            label = "Username",
+            label = stringResource(R.string.username),
             value = username,
             onValueChange = viewModel::onUsernameChanged,
-            placeholder = "username",
+            placeholder = stringResource(R.string.username_placeholder),
             keyboardType = KeyboardType.Ascii,
-            hint = "People find you with this. Use letters, numbers and dots."
+            hint = stringResource(R.string.username_hint)
         )
         Spacer(Modifier.height(18.dp))
 
         LabeledField(
-            label = "Email",
+            label = stringResource(R.string.email),
             value = email,
             onValueChange = viewModel::onEmailChanged,
-            placeholder = "you@example.com",
+            placeholder = stringResource(R.string.email_placeholder),
             keyboardType = KeyboardType.Email
         )
         Spacer(Modifier.height(18.dp))
 
         LabeledField(
-            label = "Password",
+            label = stringResource(R.string.password),
             value = password,
             onValueChange = viewModel::onPasswordChanged,
-            placeholder = "At least 8 characters",
+            placeholder = stringResource(R.string.password_hint),
             keyboardType = KeyboardType.Password,
             isPassword = true
         )
         Spacer(Modifier.height(18.dp))
 
         LabeledField(
-            label = "Confirm password",
+            label = stringResource(R.string.confirm_password),
             value = confirmPassword,
             onValueChange = viewModel::onConfirmPasswordChanged,
-            placeholder = "Repeat your password",
+            placeholder = stringResource(R.string.confirm_password_placeholder),
             keyboardType = KeyboardType.Password,
             isPassword = true,
-            error = if (passwordMismatch) "Passwords don't match." else null
+            error = if (passwordMismatch) stringResource(R.string.password_mismatch) else null
         )
 
         if (!passwordMismatch) {
@@ -166,7 +168,7 @@ fun RegisterScreen(
             if (isLoading) {
                 CircularProgressIndicator(modifier = Modifier.size(18.dp), color = TextPrimary, strokeWidth = 2.dp)
             } else {
-                Text("Create account", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.create_account), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 
@@ -178,9 +180,9 @@ fun RegisterScreen(
                 .padding(bottom = 32.dp),
             horizontalArrangement = Arrangement.Center
         ) {
-            Text("Already have an account? ", color = TextLabel, fontSize = 14.sp)
+            Text(stringResource(R.string.already_have_account) + " ", color = TextLabel, fontSize = 14.sp)
             Text(
-                text = "Log in",
+                text = stringResource(R.string.login),
                 color = LinkColor,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,

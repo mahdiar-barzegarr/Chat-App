@@ -1,8 +1,10 @@
 [versions]
 agp = "9.3.2"
+appcompat = "1.8.0"
 converterGson = "3.0.0"
 coreKtx = "1.19.0"
 datastorePreferences = "1.2.1"
+fragmentKtx = "1.9.1"
 hiltAndroid = "2.60.1"
 hiltNavigationCompose = "1.4.0"
 junit = "4.13.2"
@@ -20,9 +22,11 @@ roomRuntime = "2.8.4"
 roomKtx = "2.8.4"
 
 [libraries]
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
+androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragmentKtx" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycleRuntimeKtx" }
 androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }

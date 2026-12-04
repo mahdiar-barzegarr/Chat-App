@@ -3,10 +3,14 @@ package com.example.chatapp.repository
 
 import com.example.chatapp.data.remote.api.ApiService
 import com.example.chatapp.data.remote.request.LoginRequest
+import com.example.chatapp.data.remote.request.RefreshRequest
 import com.example.chatapp.data.remote.request.RegisterRequest
+import com.example.chatapp.data.remote.request.VerifyRequest
 import com.example.chatapp.data.remote.response.LoginResponse
 import com.example.chatapp.data.remote.response.ProfileResponse
+import com.example.chatapp.data.remote.response.RefreshResponse
 import com.example.chatapp.data.remote.response.RegisterResponseModel
+import com.example.chatapp.data.remote.response.VerifyResponse
 import jakarta.inject.Inject
 import retrofit2.Response
 
@@ -37,6 +41,27 @@ class ApiRepository @Inject constructor(
 
     }
 
-    suspend fun getProfile(): Response<ProfileResponse> = api.getProfile()
+
+    suspend fun verify(
+
+        request: VerifyRequest
+
+    ): Response<VerifyResponse> {
+
+        return api.verify(request)
+
+    }
+
+
+    suspend fun refresh(
+
+        request: RefreshRequest
+
+    ): Response<RefreshResponse> {
+
+        return api.refresh(request)
+
+    }
+
 
 }

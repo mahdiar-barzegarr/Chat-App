@@ -1,5 +1,7 @@
 package com.example.chatapp.ui.chat.newChat
 
+import com.example.chatapp.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,10 +47,10 @@ fun NewChatScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("New chat", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.new_chat), color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Icon(
                 imageVector = Icons.Filled.Close,
-                contentDescription = "Close",
+                contentDescription = stringResource(R.string.close),
                 tint = TextLabel,
                 modifier = Modifier.clickable { navController.popBackStack() }
             )
@@ -59,7 +61,7 @@ fun NewChatScreen(
         SearchField(
             value = query,
             onValueChange = viewModel::onSearchChanged,
-            placeholder = "Search users by username",
+            placeholder = stringResource(R.string.search_users),
             leadingIcon = Icons.Filled.Search
         )
 
@@ -85,8 +87,8 @@ fun NewChatScreen(
             }
             Spacer(Modifier.width(12.dp))
             Column {
-                Text("Create group", color = TextPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
-                Text("Chat with several people at once", color = TextLabel, fontSize = 13.sp)
+                Text(stringResource(R.string.create_group), color = TextPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.create_group_subtitle), color = TextLabel, fontSize = 13.sp)
             }
         }
 
@@ -95,7 +97,7 @@ fun NewChatScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.AlternateEmail, contentDescription = null, tint = TextHint, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Enter a username to find someone.", color = TextHint, fontSize = 13.sp)
+            Text(stringResource(R.string.find_someone_hint), color = TextHint, fontSize = 13.sp)
         }
     }
 }

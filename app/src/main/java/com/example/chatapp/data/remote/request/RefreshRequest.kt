@@ -1,6 +1,8 @@
 package com.example.chatapp.data.remote.request
 
+import com.google.gson.annotations.SerializedName
+
 data class RefreshRequest(
-    val refresh: String,
-    val access: Int = 7443
+    @SerializedName("refresh_token")
+    val refreshToken: String
 )

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App -->
+    <string name="app_name">مهندسی</string>
+
+    <!-- Chat List -->
+    <string name="search">جستجو</string>
+    <string name="new_chat">گفتگوی جدید</string>
+    <string name="search_chats">جستجوی گفتگوها</string>
+    <string name="tab_all">همه</string>
+    <string name="tab_direct">پیام‌های خصوصی</string>
+    <string name="tab_groups">گروه‌ها</string>
+
+    <!-- Login -->
+    <string name="welcome_back">خوش برگشتی</string>
+    <string name="login_subtitle">برای ادامه وارد حساب مهندسی شو.</string>
+    <string name="email">ایمیل</string>
+    <string name="password">رمز عبور</string>
+    <string name="email_placeholder">you@example.com</string>
+    <string name="password_placeholder">رمز عبور خود را وارد کنید</string>
+    <string name="forgot_password">رمز عبور را فراموش کرده‌اید؟</string>
+    <string name="login">ورود</string>
+    <string name="new_to_app">تازه به مهندسی پیوسته‌اید؟</string>
+    <string name="create_account">ایجاد حساب کاربری</string>
+
+    <!-- Register -->
+    <string name="register_title">حساب کاربری خود را بسازید</string>
+    <string name="register_subtitle">به مهندسی بپیوندید و گفتگو را شروع کنید.</string>
+    <string name="name">نام</string>
+    <string name="name_placeholder">نام خود را وارد کنید</string>
+    <string name="username">نام کاربری</string>
+    <string name="username_placeholder">نام کاربری</string>
+    <string name="username_hint">دیگران از این طریق شما را پیدا می‌کنند. از حروف، اعداد و نقطه استفاده کنید.</string>
+    <string name="password_hint">حداقل ۸ کاراکتر</string>
+    <string name="confirm_password">تکرار رمز عبور</string>
+    <string name="confirm_password_placeholder">رمز عبور خود را دوباره وارد کنید</string>
+    <string name="password_mismatch">رمزهای عبور مطابقت ندارند.</string>
+    <string name="already_have_account">از قبل حساب کاربری دارید؟</string>
+
+    <!-- Email Verification -->
+    <string name="verify_email_title">تأیید ایمیل</string>
+    <string name="verify_code_instruction">کد %1$d رقمی ارسال‌شده به ایمیل خود را وارد کنید</string>
+    <string name="verify">تأیید</string>
+    <string name="didnt_get_code">کدی دریافت نکردید؟</string>
+    <string name="resend">ارسال مجدد</string>
+    <string name="resend_in">ارسال مجدد تا ۰:%1$02d</string>
+
+    <!-- New Chat -->
+    <string name="create_group">ایجاد گروه</string>
+    <string name="create_group_subtitle">هم‌زمان با چند نفر گفتگو کنید</string>
+    <string name="close">بستن</string>
+    <string name="search_users">جستجوی کاربران با نام کاربری</string>
+    <string name="find_someone_hint">برای پیدا کردن افراد، نام کاربری آن‌ها را وارد کنید.</string>
+
+    <!-- Profile -->
+    <string name="profile">پروفایل</string>
+    <string name="edit_profile">ویرایش پروفایل</string>
+    <string name="account_information">اطلاعات حساب کاربری</string>
+    <string name="bio">درباره من</string>
+    <string name="username_format">%1$s</string>
+
+    <!-- Settings -->
+    <string name="settings">تنظیمات</string>
+    <string name="language">زبان</string>
+    <string name="language_description">زبان نمایش برنامه</string>
+
+    <!-- Settings: Account -->
+    <string name="account">حساب کاربری</string>
+    <string name="profile_description">نام، تصویر و بیوگرافی</string>
+    <string name="email_address">ایمیل</string>
+    <string name="username_label">نام کاربری</string>
+
+    <!-- Settings: Appearance -->
+    <string name="appearance">ظاهر</string>
+    <string name="theme">پوسته</string>
+    <string name="dark_theme_description">فعلاً فقط پوسته تاریک در دسترس است</string>
+    <string name="dark">تاریک</string>
+
+    <!-- Settings: Notifications -->
+    <string name="notifications">اعلان‌ها</string>
+    <string name="message_notifications">اعلان پیام‌ها</string>
+    <string name="message_notifications_description">نمایش اعلان برای پیام‌های جدید</string>
+    <string name="group_mentions_only">فقط اشاره‌ها در گروه</string>
+    <string name="group_mentions_description">گروه‌ها را بی‌صدا کن، مگر اینکه کسی به تو اشاره کند</string>
+    <string name="sounds">صداها</string>
+    <string name="sounds_description">پخش صدا هنگام دریافت پیام جدید</string>
+
+    <!-- Settings: Privacy -->
+    <string name="privacy">حریم خصوصی</string>
+    <string name="show_online_status">نمایش وضعیت آنلاین</string>
+    <string name="online_status_description">اجازه بده دیگران آنلاین بودن تو را ببینند</string>
+    <string name="read_receipts">رسید خواندن پیام</string>
+    <string name="read_receipts_description">اجازه بده دیگران متوجه خوانده شدن پیام‌هایشان شوند</string>
+    <string name="who_can_find_me">چه کسانی می‌توانند با نام کاربری مرا پیدا کنند؟</string>
+    <string name="everyone">همه</string>
+
+    <!-- Settings: Security -->
+    <string name="security">امنیت</string>
+    <string name="change_password">رمز عبور</string>
+    <string name="change_password_description">تغییر رمز عبور</string>
+    <string name="active_sessions">نشست‌های فعال</string>
+    <string name="active_sessions_description">مشاهده دستگاه‌هایی که وارد حساب شما شده‌اند</string>
+
+    <!-- Settings: Account Actions -->
+    <string name="account_actions">عملیات حساب کاربری</string>
+    <string name="logout">خروج از حساب</string>
+
+</resources>

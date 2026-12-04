@@ -1,12 +1,10 @@
 package com.example.chatapp.data.remote.response
 
 data class RegisterResponseModel(
-    val data: RegisteredUserData?,
-    val access: String?,
-    val refresh: String?
+    val access_token: String,
+
+    val refresh_token: String,
+
+    val token_type: String
 )
 
-data class RegisteredUserData(
-    val full_name: String?,
-    val phone_number: String?
-)
