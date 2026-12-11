@@ -2,10 +2,12 @@ package com.example.chatapp.repository
 
 
 import com.example.chatapp.data.remote.api.ApiService
+import com.example.chatapp.data.remote.request.ChangePassRequest
 import com.example.chatapp.data.remote.request.LoginRequest
 import com.example.chatapp.data.remote.request.RefreshRequest
 import com.example.chatapp.data.remote.request.RegisterRequest
 import com.example.chatapp.data.remote.request.VerifyRequest
+import com.example.chatapp.data.remote.response.ChangePassResponse
 import com.example.chatapp.data.remote.response.LoginResponse
 import com.example.chatapp.data.remote.response.ProfileResponse
 import com.example.chatapp.data.remote.response.RefreshResponse
@@ -60,6 +62,16 @@ class ApiRepository @Inject constructor(
     ): Response<RefreshResponse> {
 
         return api.refresh(request)
+
+    }
+
+    suspend fun change_password(
+
+        request: ChangePassRequest
+
+    ): Response<ChangePassResponse> {
+
+        return api.change_password(request)
 
     }
 

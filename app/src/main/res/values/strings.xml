@@ -18,7 +18,7 @@
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="email_placeholder">you@example.com</string>
-    <string name="password_placeholder">Your password</string>
+    <string name="password_placeholderr">Your password</string>
     <string name="forgot_password">Forgot password?</string>
     <string name="login">Log in</string>
     <string name="new_to_app">New to Mohandesi?</string>
@@ -97,7 +97,7 @@
 
     <!-- Settings: Security -->
     <string name="security">Security</string>
-    <string name="change_password">Password</string>
+    <string name="change_passwordd">Password</string>
     <string name="change_password_description">Change your password</string>
     <string name="active_sessions">Active sessions</string>
     <string name="active_sessions_description">See where you\'re logged in</string>
@@ -105,5 +105,35 @@
     <!-- Settings: Account Actions -->
     <string name="account_actions">Account actions</string>
     <string name="logout">Log out</string>
+
+    <!-- Change Pass -->
+    <string name="back">Back</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="change_password_btn">Change password</string>
+    <string name="change_password_header">Change your password</string>
+    <string name="change_password_subtitle">Choose a strong, unique password to keep your account safe.</string>
+    <string name="old_password">Current password</string>
+    <string name="new_password">New password</string>
+    <string name="confirm_new_password">Confirm new password</string>
+    <string name="password_strength">Password strength: %1$s</string>
+    <string name="strength_0">Very weak</string>
+    <string name="strength_1">Weak</string>
+    <string name="strength_2">Fair</string>
+    <string name="strength_3">Good</string>
+    <string name="strength_4">Strong</string>
+    <string name="req_length">At least 8 characters</string>
+    <string name="req_case">Upper and lower case letters</string>
+    <string name="req_digit">At least one number</string>
+    <string name="req_symbol">At least one symbol</string>
+    <string name="error_old_empty">Enter your current password</string>
+    <string name="error_new_short">New password must be at least 8 characters</string>
+    <string name="error_new_same">New password must differ from the current one</string>
+    <string name="error_confirm_mismatch">Passwords don’t match</string>
+    <string name="error_no_internet">No internet connection</string>
+    <string name="error_unknown">Something went wrong</string>
+    <string name="error_session_expired">Your session expired. Please log in again</string>
+    <string name="error_generic_code">Something went wrong (%1$d)</string>
+    <string name="password_changed_success">Password changed successfully</string>
 
 </resources>

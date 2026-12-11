@@ -1,10 +1,12 @@
 package com.example.chatapp.data.remote.api
 
 import com.example.chatapp.data.ApiConfig
+import com.example.chatapp.data.remote.request.ChangePassRequest
 import com.example.chatapp.data.remote.request.LoginRequest
 import com.example.chatapp.data.remote.request.RefreshRequest
 import com.example.chatapp.data.remote.request.RegisterRequest
 import com.example.chatapp.data.remote.request.VerifyRequest
+import com.example.chatapp.data.remote.response.ChangePassResponse
 import com.example.chatapp.data.remote.response.LoginResponse
 import com.example.chatapp.data.remote.response.ProfileResponse
 import com.example.chatapp.data.remote.response.RefreshResponse
@@ -30,5 +32,8 @@ interface ApiService {
 
     @POST("refresh/")
     suspend fun refresh(@Body request: RefreshRequest): Response<RefreshResponse>
+
+    @POST("change-password/")
+    suspend fun change_password(@Body request: ChangePassRequest): Response<ChangePassResponse>
 
 }

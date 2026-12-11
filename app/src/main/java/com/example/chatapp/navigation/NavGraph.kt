@@ -17,6 +17,7 @@ import com.example.chatapp.ui.chat.profile.ProfileScreen
 import com.example.chatapp.ui.chat.register.RegisterScreen
 import com.example.chatapp.ui.chat.settings.SettingsScreen
 import com.example.chatapp.ui.chat.verify.VerifyScreen
+import com.example.chatapp.ui.profile.ChangePasswordScreen
 import com.example.chatapp.ui.splash.SplashScreen
 
 object Routes {
@@ -29,6 +30,8 @@ object Routes {
 
     const val SPLASH = "splash"
     const val NEW_CHAT = "new_chat"
+
+    const val CHANGE_PASSWORD = "change_password"
 
     const val VERIFY = "verify/{email}"
     fun verify(email: String) = "verify/${Uri.encode(email)}"
@@ -80,6 +83,10 @@ fun NavigationGraph(
             Routes.VERIFY,
             arguments = listOf(navArgument("email") { type = NavType.StringType })
         ) { VerifyScreen(navController = navController) }
+
+        composable(Routes.CHANGE_PASSWORD) {
+            ChangePasswordScreen(onBack = { navController.popBackStack() })
+        }
 
 
     }

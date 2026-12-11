@@ -93,7 +93,7 @@ fun LoginScreen(
             label = stringResource(R.string.password),
             value = password,
             onValueChange = viewModel::onPasswordChanged,
-            placeholder = stringResource(R.string.password_placeholder),
+            placeholder = stringResource(R.string.password_placeholderr),
             keyboardType = KeyboardType.Password,
             isPassword = true,
             trailingLabel = {

@@ -118,7 +118,7 @@ fun ProfileScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp)) // طبق .card radius=12
+                    .clip(RoundedCornerShape(12.dp))
                     .background(PanelBg)
                     .border(1.dp, FieldBorder, RoundedCornerShape(12.dp))
             ) {

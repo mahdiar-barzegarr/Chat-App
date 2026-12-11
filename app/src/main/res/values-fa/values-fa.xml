@@ -18,7 +18,7 @@
     <string name="email">ایمیل</string>
     <string name="password">رمز عبور</string>
     <string name="email_placeholder">you@example.com</string>
-    <string name="password_placeholder">رمز عبور خود را وارد کنید</string>
+    <string name="password_placeholderr">رمز عبور خود را وارد کنید</string>
     <string name="forgot_password">رمز عبور را فراموش کرده‌اید؟</string>
     <string name="login">ورود</string>
     <string name="new_to_app">تازه به مهندسی پیوسته‌اید؟</string>
@@ -97,7 +97,7 @@
 
     <!-- Settings: Security -->
     <string name="security">امنیت</string>
-    <string name="change_password">رمز عبور</string>
+    <string name="change_passwordd">رمز عبور</string>
     <string name="change_password_description">تغییر رمز عبور</string>
     <string name="active_sessions">نشست‌های فعال</string>
     <string name="active_sessions_description">مشاهده دستگاه‌هایی که وارد حساب شما شده‌اند</string>
@@ -105,5 +105,34 @@
     <!-- Settings: Account Actions -->
     <string name="account_actions">عملیات حساب کاربری</string>
     <string name="logout">خروج از حساب</string>
+
+    <string name="back">بازگشت</string>
+    <string name="show_password">نمایش رمز عبور</string>
+    <string name="hide_password">مخفی کردن رمز عبور</string>
+    <string name="change_password_btn">تغییر رمز عبور</string>
+    <string name="change_password_header">رمز عبور خود را تغییر دهید</string>
+    <string name="change_password_subtitle">برای امنیت حساب، رمزی قوی و منحصربه‌فرد انتخاب کنید.</string>
+    <string name="old_password">رمز عبور فعلی</string>
+    <string name="new_password">رمز عبور جدید</string>
+    <string name="confirm_new_password">تکرار رمز عبور جدید</string>
+    <string name="password_strength">قدرت رمز: %1$s</string>
+    <string name="strength_0">خیلی ضعیف</string>
+    <string name="strength_1">ضعیف</string>
+    <string name="strength_2">متوسط</string>
+    <string name="strength_3">خوب</string>
+    <string name="strength_4">قوی</string>
+    <string name="req_length">حداقل ۸ کاراکتر</string>
+    <string name="req_case">حروف بزرگ و کوچک انگلیسی</string>
+    <string name="req_digit">حداقل یک عدد</string>
+    <string name="req_symbol">حداقل یک نماد</string>
+    <string name="error_old_empty">رمز عبور فعلی را وارد کنید</string>
+    <string name="error_new_short">رمز جدید باید حداقل ۸ کاراکتر باشد</string>
+    <string name="error_new_same">رمز جدید نباید با رمز فعلی یکی باشد</string>
+    <string name="error_confirm_mismatch">تکرار رمز با رمز جدید یکسان نیست</string>
+    <string name="error_no_internet">اتصال به اینترنت برقرار نیست</string>
+    <string name="error_unknown">خطای ناشناخته رخ داد</string>
+    <string name="error_session_expired">نشست شما منقضی شده، دوباره وارد شوید</string>
+    <string name="error_generic_code">خطایی رخ داد (%1$d)</string>
+    <string name="password_changed_success">رمز عبور با موفقیت تغییر کرد</string>
 
 </resources>

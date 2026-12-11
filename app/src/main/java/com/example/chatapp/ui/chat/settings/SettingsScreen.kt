@@ -166,10 +166,10 @@ fun SettingsScreen(
             SettingsSection(title = stringResource(R.string.security)) {
                 SettingsRow(
                     icon = Icons.Filled.Lock,
-                    title = stringResource(R.string.change_password),
+                    title = stringResource(R.string.change_password_btn),
                     subtitle = stringResource(R.string.change_password_description),
                     trailing = { Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = TextLabel) },
-                    onClick = { /* navController.navigate("change_password") */ }
+                    onClick = {  navController.navigate(Routes.CHANGE_PASSWORD)  }
                 )
                 SettingsRow(
                     icon = Icons.Filled.Shield,
