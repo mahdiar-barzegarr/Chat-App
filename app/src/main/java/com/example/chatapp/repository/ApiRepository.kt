@@ -75,5 +75,10 @@ class ApiRepository @Inject constructor(
 
     }
 
+    suspend fun profile(): Response<ProfileResponse> {
+
+        return api.profile()
+
+    }
 
 }

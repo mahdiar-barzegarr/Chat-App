@@ -1,14 +1,24 @@
-package com.example.chatapp.ui.chat.settings
+package com.example.chatapp.ui.chat.profile
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.chatapp.models.UserProfile
+import com.example.chatapp.repository.ProfileRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SettingsViewModel @Inject constructor() : ViewModel() {
-    // TODO: بعد از آماده شدن بک‌اند، این‌ها از یک SettingsRepository خونده/نوشته بشن
+class SettingsViewModel @Inject constructor(
+    private val profileRepository: ProfileRepository
+) : ViewModel() {
+
+    private val _profile = MutableStateFlow<UserProfile?>(null)
+    val profile: StateFlow<UserProfile?> = _profile.asStateFlow()
 
     private val _messageNotifications = MutableStateFlow(true)
     val messageNotifications = _messageNotifications.asStateFlow()
@@ -24,6 +34,22 @@ class SettingsViewModel @Inject constructor() : ViewModel() {
 
     private val _readReceipts = MutableStateFlow(true)
     val readReceipts = _readReceipts.asStateFlow()
+
+    init {
+        loadProfile()
+    }
+
+    fun loadProfile() {
+        viewModelScope.launch {
+            try {
+                _profile.value = profileRepository.getMyProfile()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+
+            }
+        }
+    }
 
     fun onMessageNotificationsChanged(v: Boolean) { _messageNotifications.value = v }
     fun onGroupMentionsOnlyChanged(v: Boolean) { _groupMentionsOnly.value = v }

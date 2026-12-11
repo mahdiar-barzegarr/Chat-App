@@ -1,4 +1,4 @@
-package com.example.chatapp.ui.chat.settings
+package com.example.chatapp.ui.chat.profile
 
 
 import androidx.compose.animation.animateColorAsState
@@ -57,6 +57,7 @@ fun SettingsScreen(
     val sounds by viewModel.sounds.collectAsStateWithLifecycle()
     val showOnlineStatus by viewModel.showOnlineStatus.collectAsStateWithLifecycle()
     val readReceipts by viewModel.readReceipts.collectAsStateWithLifecycle()
+    val profile by viewModel.profile.collectAsStateWithLifecycle()
 
     Scaffold(
         containerColor = ScreenBg,
@@ -87,12 +88,12 @@ fun SettingsScreen(
                 SettingsRow(
                     icon = Icons.Filled.Mail,
                     title = stringResource(R.string.email_address),
-                    subtitle = "alex.morgan@mohandesi.app"
+                    subtitle = profile?.email ?: "…"
                 )
                 SettingsRow(
                     icon = Icons.Filled.AlternateEmail,
                     title = stringResource(R.string.username_label),
-                    subtitle = "@alexm",
+                    subtitle = profile?.username?.let { "@$it" } ?: "…",
                     trailing = { Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = TextLabel) },
                     onClick = { /* navController.navigate("edit_username") */ }
                 )

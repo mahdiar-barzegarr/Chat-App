@@ -21,19 +21,28 @@ interface ApiService {
 
 
 
-    @POST("login/")
+    @POST("login")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
 
-    @POST("verify/")
+    @POST("verify")
     suspend fun verify(@Body request: VerifyRequest): Response<VerifyResponse>
 
-    @POST("register/")
+    @POST("register")
     suspend fun register(@Body request: RegisterRequest): Response<RegisterResponseModel>
 
-    @POST("refresh/")
+    @POST("refresh")
     suspend fun refresh(@Body request: RefreshRequest): Response<RefreshResponse>
 
-    @POST("change-password/")
+    @POST("change-password")
     suspend fun change_password(@Body request: ChangePassRequest): Response<ChangePassResponse>
+
+    @GET("profile")
+    suspend fun profile(): Response<ProfileResponse>
+
+//    @POST("profile/image")
+//    suspend fun profile_image(@Body request: ChangePassRequest): Response<ChangePassResponse>
+//
+//    @POST("search/")
+//    suspend fun search(@Body request: ChangePassRequest): Response<ChangePassResponse>
 
 }

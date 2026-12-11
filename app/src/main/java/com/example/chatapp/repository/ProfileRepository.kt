@@ -1,21 +1,32 @@
 package com.example.chatapp.repository
 
+import com.example.chatapp.data.remote.api.ApiService
+import com.example.chatapp.data.remote.response.ProfileResponse
 import com.example.chatapp.models.UserProfile
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import java.io.IOException
 
-interface ProfileRepository {
-    suspend fun getMyProfile(): UserProfile
+class ProfileRepository @Inject constructor(
+    private val api: ApiService
+) {
+    suspend fun getMyProfile(): UserProfile {
+        val response = api.profile()
+        if (!response.isSuccessful) throw IOException("HTTP ${response.code()}")
+        val body = response.body() ?: throw IOException("Empty response")
+        return body.toUserProfile()
+    }
 }
 
-@Singleton
-class DummyProfileRepository @Inject constructor() : ProfileRepository {
-    override suspend fun getMyProfile() = UserProfile(
-        fullName = "Alex Morgan",
-        username = "alexm",
-        email = "alex.morgan@mohandesi.app",
-        bio = "Backend engineer. Building things that talk to each other.",
-        avatarInitials = "AM",
-        isOnline = true
-    )
-}
+private fun ProfileResponse.toUserProfile() = UserProfile(
+    fullName = user.fullName,
+    username = user.username,
+    email = user.email,
+    bio = bio.orEmpty(),
+    avatarInitials = user.fullName
+        .split(" ")
+        .filter { it.isNotBlank() }
+        .take(2)
+        .joinToString("") { it.first().uppercase() },
+    isOnline = true
+)

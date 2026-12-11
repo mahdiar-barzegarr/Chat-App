@@ -1,4 +1,4 @@
-package com.example.chatapp.ui.chat.profile
+package com.example.chatapp.ui.chat.setting
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

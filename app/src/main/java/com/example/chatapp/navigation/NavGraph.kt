@@ -3,7 +3,6 @@ package com.example.chatapp.navigation
 import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
-import androidx.navigation.NavHost
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -13,9 +12,9 @@ import androidx.navigation.navArgument
 import com.example.chatapp.ui.chat.chatList.ChatListScreen
 import com.example.chatapp.ui.chat.login.LoginScreen
 import com.example.chatapp.ui.chat.newChat.NewChatScreen
-import com.example.chatapp.ui.chat.profile.ProfileScreen
+import com.example.chatapp.ui.chat.setting.ProfileScreen
 import com.example.chatapp.ui.chat.register.RegisterScreen
-import com.example.chatapp.ui.chat.settings.SettingsScreen
+import com.example.chatapp.ui.chat.profile.SettingsScreen
 import com.example.chatapp.ui.chat.verify.VerifyScreen
 import com.example.chatapp.ui.profile.ChangePasswordScreen
 import com.example.chatapp.ui.splash.SplashScreen
