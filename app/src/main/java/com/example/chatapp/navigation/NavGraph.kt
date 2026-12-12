@@ -12,11 +12,12 @@ import androidx.navigation.navArgument
 import com.example.chatapp.ui.chat.chatList.ChatListScreen
 import com.example.chatapp.ui.chat.login.LoginScreen
 import com.example.chatapp.ui.chat.newChat.NewChatScreen
-import com.example.chatapp.ui.chat.setting.ProfileScreen
+import com.example.chatapp.ui.profile.ProfileScreen
 import com.example.chatapp.ui.chat.register.RegisterScreen
-import com.example.chatapp.ui.chat.profile.SettingsScreen
+import com.example.chatapp.ui.settings.SettingsScreen
 import com.example.chatapp.ui.chat.verify.VerifyScreen
-import com.example.chatapp.ui.profile.ChangePasswordScreen
+import com.example.chatapp.ui.profile.profiledata.ProfileDataScreen
+import com.example.chatapp.ui.setting.ChangePasswordScreen
 import com.example.chatapp.ui.splash.SplashScreen
 
 object Routes {
@@ -25,6 +26,7 @@ object Routes {
     const val CHATS = "chats"
     const val GROUPS = "groups"
     const val PROFILE = "profile"
+    const val PROFILE_DATA = "profile_data"
     const val SETTINGS = "settings"
 
     const val SPLASH = "splash"
@@ -86,6 +88,8 @@ fun NavigationGraph(
         composable(Routes.CHANGE_PASSWORD) {
             ChangePasswordScreen(onBack = { navController.popBackStack() })
         }
+
+        composable(Routes.PROFILE_DATA) { ProfileDataScreen(navController = navController) }
 
 
     }

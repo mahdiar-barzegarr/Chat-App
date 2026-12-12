@@ -135,4 +135,23 @@
     <string name="error_generic_code">خطایی رخ داد (%1$d)</string>
     <string name="password_changed_success">رمز عبور با موفقیت تغییر کرد</string>
 
+
+    <!-- Profile Data -->
+    <string name="profile_photo">عکس پروفایل</string>
+    <string name="change_photo">تغییر عکس</string>
+    <string name="save_photo">ذخیره عکس</string>
+    <string name="photo_hint">فرمت JPG یا PNG، حداکثر ۵ مگابایت.</string>
+    <string name="photo_saved">عکس ذخیره شد.</string>
+    <string name="error_image_type">یک عکس JPG یا PNG انتخاب کنید.</string>
+    <string name="error_image_size">حجم عکس زیاد است. عکسی کمتر از ۵ مگابایت انتخاب کنید.</string>
+    <string name="error_session">نشست شما منقضی شده. دوباره وارد شوید.</string>
+    <string name="error_upload">آپلود ناموفق بود. اتصال را بررسی و دوباره امتحان کنید.</string>
+    <string name="display_name">نام نمایشی</string>
+    <string name="email_hint">ایمیل بخشی از حساب شماست و اینجا قابل تغییر نیست.</string>
+    <string name="save_changes">ذخیره تغییرات</string>
+    <string name="cancel">لغو</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="error_load">پروفایل دریافت نشد. اتصال را بررسی کنید.</string>
+
+
 </resources>

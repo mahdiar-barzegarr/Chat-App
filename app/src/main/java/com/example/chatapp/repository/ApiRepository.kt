@@ -4,16 +4,19 @@ package com.example.chatapp.repository
 import com.example.chatapp.data.remote.api.ApiService
 import com.example.chatapp.data.remote.request.ChangePassRequest
 import com.example.chatapp.data.remote.request.LoginRequest
+import com.example.chatapp.data.remote.request.ProfileImageRequest
 import com.example.chatapp.data.remote.request.RefreshRequest
 import com.example.chatapp.data.remote.request.RegisterRequest
 import com.example.chatapp.data.remote.request.VerifyRequest
 import com.example.chatapp.data.remote.response.ChangePassResponse
 import com.example.chatapp.data.remote.response.LoginResponse
+import com.example.chatapp.data.remote.response.ProfileImageResponse
 import com.example.chatapp.data.remote.response.ProfileResponse
 import com.example.chatapp.data.remote.response.RefreshResponse
 import com.example.chatapp.data.remote.response.RegisterResponseModel
 import com.example.chatapp.data.remote.response.VerifyResponse
 import jakarta.inject.Inject
+import okhttp3.MultipartBody
 import retrofit2.Response
 
 class ApiRepository @Inject constructor(
@@ -80,5 +83,10 @@ class ApiRepository @Inject constructor(
         return api.profile()
 
     }
+
+    suspend fun profile_mage(image: MultipartBody.Part): Response<ProfileImageResponse> =
+        api.profile_image(image)
+
+
 
 }

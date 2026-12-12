@@ -136,4 +136,22 @@
     <string name="error_generic_code">Something went wrong (%1$d)</string>
     <string name="password_changed_success">Password changed successfully</string>
 
+
+    <!-- Profile Data -->
+    <string name="profile_photo">Profile photo</string>
+    <string name="change_photo">Change photo</string>
+    <string name="save_photo">Save photo</string>
+    <string name="photo_hint">JPG or PNG, up to 5 MB.</string>
+    <string name="photo_saved">Photo saved.</string>
+    <string name="error_image_type">Choose a JPG or PNG image.</string>
+    <string name="error_image_size">Image is too large. Choose one under 5 MB.</string>
+    <string name="error_session">Session expired. Log in again.</string>
+    <string name="error_upload">Upload failed. Check your connection and try again.</string>
+    <string name="display_name">Display name</string>
+    <string name="email_hint">Your email is part of your account and can\'t be changed here.</string>
+    <string name="save_changes">Save changes</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Try again</string>
+    <string name="error_load">Couldn\'t load your profile. Check your connection.</string>
+
 </resources>

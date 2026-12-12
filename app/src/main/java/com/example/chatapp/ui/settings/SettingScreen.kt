@@ -1,4 +1,4 @@
-package com.example.chatapp.ui.chat.profile
+package com.example.chatapp.ui.settings
 
 
 import androidx.compose.animation.animateColorAsState
@@ -50,7 +50,7 @@ import com.example.chatapp.R
 @Composable
 fun SettingsScreen(
     navController: NavController,
-    viewModel: SettingsViewModel = hiltViewModel(),
+    viewModel: SettingViewModel = hiltViewModel(),
 ) {
     val messageNotifications by viewModel.messageNotifications.collectAsStateWithLifecycle()
     val groupMentionsOnly by viewModel.groupMentionsOnly.collectAsStateWithLifecycle()
@@ -95,7 +95,7 @@ fun SettingsScreen(
                     title = stringResource(R.string.username_label),
                     subtitle = profile?.username?.let { "@$it" } ?: "…",
                     trailing = { Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = TextLabel) },
-                    onClick = { /* navController.navigate("edit_username") */ }
+                    onClick = {}
                 )
             }
 
